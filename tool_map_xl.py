@@ -36,7 +36,7 @@ level_name_input = "map_planning.xml"
 # Output filepath of the exported XLSX
 path_t           =  "/Users/Jimmy/Desktop/whale_map.xlsx"      # TY's path
 path_q           = r"C:\Users\qtran\Desktop\whale_map.xlsx"    # Quang's path
-filepath_output  = path_q
+filepath_output  = path_t
 
 # Export Mode of this tool
 mode_export = 1                   # 1: Export color & grid in XLSX, 2: Export room names in TXT
@@ -62,7 +62,10 @@ list_name_fill = [    # Color in the Top layer overwrites the lower layers'
 # Spreadsheet Format
 column_width = 30    # (in pixels) Width of each column in the spreadsheet
 
-grid_thickness = 'thick'   # 'thin' 'thick'
+font_size = 9             # Affects the height of a cell
+font_name = "Courier New"
+
+grid_thickness = 'thick'  # 'thin' 'thick'
 grid_color_1   = 'FFFFFF' # Wall
 grid_color_2   = '888888' # Door
 dict_grid_to_id = {
@@ -178,6 +181,7 @@ def ExportMapColorInXlsx(playdo, filepath_output):
 	AddColorToXlsx(ws, playdo)
 	AddGridlinesToXlsx(ws, playdo)        # Add white grid lines for each room
 #	if True: log.Must(""); return
+	SetFontAndSize(ws)                    # Set the font and the font size for all cells
 	AddFreezeLabel(ws, playdo.map_height) # Add a column & row to the left & top side respectively
 	ResizeColumns(ws)                     # Resize all columns to smaller width
 
@@ -446,6 +450,18 @@ def ResizeColumns(ws):
 	for col in ws.columns:
 		column_letter = col[0].column_letter
 		ws.column_dimensions[column_letter].width = column_width / 7    # Function uses "character" as measurement, each ~7px
+
+def SetFontAndSize(ws):
+	'''
+	 Set the font and the font size for all cells
+	'''
+	log.Must(f'  Applying font \"{font_name}\", at size {font_size}, for each cell...')
+	courier_font = Font(name=font_name, size=font_size)
+	for row in ws.iter_rows():
+		for cell in row:
+			cell.font = courier_font
+#			cell.font = Font(bold=cell.font.bold)
+#			cell.font = Font(name=courier_font.name, size=courier_font.size, bold=cell.font.bold)
 
 
 
