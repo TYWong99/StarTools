@@ -36,7 +36,6 @@ level_name_input = "map_planning.xml"
 # Output filepath of the exported XLSX
 path_t           =  "/Users/Jimmy/Desktop/whale_map.xlsx"      # TY's path
 path_q           = r"C:\Users\qtran\Desktop\whale_map.xlsx"    # Quang's path
-filepath_output  = path_t
 
 # Export Mode of this tool
 mode_export = 1                   # 1: Export color & grid in XLSX, 2: Export room names in TXT
@@ -134,6 +133,10 @@ def main():
 	parser.add_argument('--v', type=int, choices=[0, 1, 2], default=1, help = arg_help2)
 	args = parser.parse_args()
 	log.SetVerbosityLevel(args.v)
+
+	# Ambidextrous - Can work on both machines without the code is being run on
+	if file_utils.IsOnTyComputer(): filepath_output = path_t; log.Must("Setup: TY's Computer\n")
+	else:                           filepath_output = path_q; log.Must("Setup: Q's Computer\n")
 
 	# If filename is explicitly provided, use that instead of the default file
 	filename = level_name_input

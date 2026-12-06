@@ -185,6 +185,11 @@ def FixFolderPath(folder_path):
         if not folder_path.endswith('\\'): folder_path += '\\'
     return folder_path
 
+def IsOnTyComputer():
+    '''
+     Returns True if on TY's computer, False if on Q's computer
+    '''
+    return not 'qtran' in GetGfxRoot()
 
 
 
