@@ -134,7 +134,7 @@ def main():
 	args = parser.parse_args()
 	log.SetVerbosityLevel(args.v)
 
-	# Ambidextrous - Can work on both machines without the code is being run on
+	# Ambidextrous - Can work on both machines without altering code
 	if file_utils.IsOnTyComputer(): filepath_output = path_t; log.Must("Setup: TY's Computer\n")
 	else:                           filepath_output = path_q; log.Must("Setup: Q's Computer\n")
 
