@@ -185,6 +185,7 @@ def ExportMapColorInXlsx(playdo, filepath_output):
 	AddGridlinesToXlsx(ws, playdo)        # Add white grid lines for each room
 #	if True: log.Must(""); return
 	SetFontAndSize(ws)                    # Set the font and the font size for all cells
+	AddMetaData(ws)
 	AddFreezeLabel(ws, playdo.map_height) # Add a column & row to the left & top side respectively
 	ResizeColumns(ws)                     # Resize all columns to smaller width
 
@@ -406,11 +407,15 @@ def AddColorToXlsx(ws, playdo):
 	for row in ws.iter_rows(min_row = 1, max_row = num_row+1):
 		for cell in row:
 			if cell.fill.fill_type in (None, "none"): cell.fill = bg_fill
+	count_row = num_row+2
 	for row in ws.iter_rows(min_row = num_row+2, max_row = 1000):	# NOTE Somehow this line crops sheet to 273 rows
 #	for row in ws.iter_rows(min_row = max_y-min_y+1, max_row = max_y-min_y+1):
 		for cell in row: cell.fill = black_fill
 #	for row in ws.iter_rows(min_row = max_y-min_y+2, max_row = 1000):
 #		for cell in row: cell.fill = black_fill
+#		ws.row_dimensions[count_row].height = 1.5  # 2 pixels
+		ws.row_dimensions[count_row].height = 0.5  # 2 pixels
+		count_row += 1
 
 
 
@@ -465,6 +470,30 @@ def SetFontAndSize(ws):
 			cell.font = courier_font
 #			cell.font = Font(bold=cell.font.bold)
 #			cell.font = Font(name=courier_font.name, size=courier_font.size, bold=cell.font.bold)
+
+def AddMetaData(ws):
+	'''
+	 Add the current data that the XLSX is exported on
+	'''
+	log.Must(f'  Setting meta data as text string on top-left...')
+	url_video = 'https://trello.com/1/cards/6af18fbaf74c68eb48014853/attachments/6b1a0f21ef3c82e46c8d6140/download/Guide_-_Map_XL_updating.mp4'
+	text_row1 = f'Maintenance VIDEO Link: {url_video}'
+	text_row2 = f'Date Map Gfx Imported: {datetime.now().date()}'
+
+	# Cell reference and text
+	cell1 = ws['A1']
+	cell2 = ws['A2']
+	cell1.value = text_row1
+	cell2.value = text_row2
+
+	# Hyperlink
+	cell1.hyperlink = url_video   # Destination URL
+	cell1.style     = "Hyperlink" # Applies standard blue, underlined styling
+	cell1.fill      = PatternFill( start_color = "000000", end_color = "000000", fill_type="solid" )
+
+	# Other Syntax
+	cell1.font = Font(name=font_name, size=font_size, color="FFFFFF", bold=True)
+	cell2.font = Font(name=font_name, size=font_size, color="FFFFFF", bold=True)
 
 
 
