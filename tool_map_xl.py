@@ -6,6 +6,9 @@ USAGE EXAMPLE:
 	cd /Users/Jimmy/20-GitHub/StarTools
 	clear; python tool_map_xl.py
 	clear; python tool_map_xl.py --filename map_planning
+
+Might need updating:
+	python -m pip install -U openpyxl
 '''
 import argparse
 import logic.common.log_utils as log
@@ -16,6 +19,8 @@ import logic.common.tiled_utils as tiled_utils
 from pathlib import Path
 import openpyxl
 from openpyxl.styles import PatternFill, Alignment, Font, Border, Side
+from openpyxl.cell.text import InlineFont
+from openpyxl.cell.rich_text import CellRichText, TextBlock
 import subprocess
 import time
 import os
@@ -407,7 +412,7 @@ def AddColorToXlsx(ws, playdo):
 	for row in ws.iter_rows(min_row = 1, max_row = num_row+1):
 		for cell in row:
 			if cell.fill.fill_type in (None, "none"): cell.fill = bg_fill
-	count_row = num_row+2
+	count_row = num_row+3
 	for row in ws.iter_rows(min_row = num_row+2, max_row = 1000):	# NOTE Somehow this line crops sheet to 273 rows
 #	for row in ws.iter_rows(min_row = max_y-min_y+1, max_row = max_y-min_y+1):
 		for cell in row: cell.fill = black_fill
@@ -476,20 +481,23 @@ def AddMetaData(ws):
 	 Add the current data that the XLSX is exported on
 	'''
 	log.Must(f'  Setting meta data as text string on top-left...')
-	url_video = 'https://trello.com/1/cards/6af18fbaf74c68eb48014853/attachments/6b1a0f21ef3c82e46c8d6140/download/Guide_-_Map_XL_updating.mp4'
-	text_row1 = f'Maintenance VIDEO Link: {url_video}'
+	text_1    = 'Maintenance VIDEO Link: '
+	text_url  = 'https://trello.com/1/cards/6af18fbaf74c68eb48014853/attachments/6b1a0f21ef3c82e46c8d6140/download/Guide_-_Map_XL_updating.mp4'
 	text_row2 = f'Date Map Gfx Imported: {datetime.now().date()}'
+
+	# Apply cyan specifically to the URL
+	url_font  = InlineFont(b=True, color="00FFFF")
+#	url_font  = InlineFont(b=True, u="single", color="00FFFF") # With underline
+	rich_text = CellRichText(
+			text_1,                        # Unformatted characters
+			TextBlock(url_font, text_url), # Cyan for URL
+    )
 
 	# Cell reference and text
 	cell1 = ws['A1']
 	cell2 = ws['A2']
-	cell1.value = text_row1
+	cell1.value = rich_text
 	cell2.value = text_row2
-
-	# Hyperlink
-	cell1.hyperlink = url_video   # Destination URL
-	cell1.style     = "Hyperlink" # Applies standard blue, underlined styling
-	cell1.fill      = PatternFill( start_color = "000000", end_color = "000000", fill_type="solid" )
 
 	# Other Syntax
 	cell1.font = Font(name=font_name, size=font_size, color="FFFFFF", bold=True)
