@@ -10,9 +10,9 @@ Shortcut : [Ctrl] + [B]
 
 // Meta Info
 let action_shortcut  = "Ctrl+B";
-let action_fn_name   = "PluginMergePolygons";
-let action_text      = "Plugin - Merge Polygons Into One";
-let print_prefix_msg = "[Plugin - Merge Polygons]\n\n";
+let action_fn_name   = "PluginMergeShapes";
+let action_text      = "Plugin - Merge Shapes";
+let print_prefix_msg = "[Plugin - Merge Shapes]\n\n";
 
 // Features
 const name_layer_bu = "_collisions backup";
@@ -48,12 +48,11 @@ const PluginAction = tiled.registerAction(action_fn_name, function(/* action */)
 	const list_objects = map.selectedObjects;
 	if (list_objects == null) { _print("ERROR\nNo object selected!"); return; } // TODO this isn't responding
 
-
 	// Merge the selected polygons into 1 convex hull
 	_MergePolygonsIntoOne(map, map.selectedObjects);
 
-
 	if(config_show_msg_end) _print("End of Procedure!");
+	_PlayAudio();
 });
 
 
@@ -204,6 +203,7 @@ function getConvexHull(points) {
 //-------------------- [General Utility] --------------------//
 
 function _print(print_msg){ PrintUniversal(print_msg, print_prefix_msg); }
+function _PlayAudio(){ playWav("sfx_merge_shapes"); }
 
 //-----------------------------------------------------//
 //-------------------- [Meta Data] --------------------//

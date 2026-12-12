@@ -13,11 +13,11 @@ Shortcut : [Ctrl] + [Shift] + [W]
 // Meta Info
 const action_shortcut  = "Ctrl+Shift+W";
 const action_fn_name   = "PluginQuickWords";
-const action_text      = "Plugin - Draw Tiles from Named Objects";
-const print_prefix_msg = "[Plugin - Quick Words]\n\n";
+const action_text      = "Plugin - Inscribe";
+const print_prefix_msg = "[Plugin - Inscribe]\n\n";
 
 // Features
-const name_layer_output = "_QuickWords"; // Name of the new layer created, only if no tilelayer is selected
+const name_layer_output = "_Inscribe"; // Name of the new layer created, only if no tilelayer is selected
 
 // Variables
 let dict_char_index = {};
@@ -90,6 +90,7 @@ let PluginAction = tiled.registerAction(action_fn_name, function(/* action */) {
 	});
 
 	if(config_print_msg_end) _print("End of Procedure!");
+	_PlayAudio();
 });
 
 
@@ -205,6 +206,7 @@ function _SetCharacterIndex(){
 //-------------------- [General Utility] --------------------//
 
 function _print(print_msg){ PrintUniversal(print_msg, print_prefix_msg); }
+function _PlayAudio(){ playWav("sfx_inscribe"); }
 
 //-----------------------------------------------------//
 //-------------------- [Meta Data] --------------------//
@@ -227,5 +229,5 @@ tiled.extendMenu("Map", [
 
 
 
-})();
 // End of File
+})();

@@ -47,6 +47,7 @@ const PluginAction = tiled.registerAction(action_fn_name, function(/* action */)
 	});
 
 	if(config_show_msg_end) _print("End of Procedure!");
+	_PlayAudio();
 });
 
 
@@ -61,7 +62,10 @@ function _ToggleGridSize(map){
 	const curr_width = map.tileWidth;
 
 	// If is a 16x15 map, do nothing
-	if( curr_width == 16 ) return;
+	if( curr_width == 16 ) {
+		_print(" !ERROR!\nCan only resize \"map\" type of XML\n i.e. rectangle tiles instead of squares");
+		return;
+	}
 
 	// Otherwise cycle through
 	for( let i = 0; i < allowed_grid_size.length; ++i ){
@@ -113,6 +117,7 @@ function _ToggleGridSize(map){
 //-------------------- [General Utility] --------------------//
 
 function _print(print_msg){ PrintUniversal(print_msg, print_prefix_msg); }
+function _PlayAudio(){ playWav("sfx_toggle_view"); }
 
 //-----------------------------------------------------//
 //-------------------- [Meta Data] --------------------//

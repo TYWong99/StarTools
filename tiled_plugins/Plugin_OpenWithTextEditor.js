@@ -10,9 +10,9 @@ Shortcut : [Ctrl] + [Shift] + [N]
 
 // Meta Info
 const action_shortcut  = "Ctrl+Shift+N";
-const action_fn_name   = "PluginOpenExternally";
-const action_text      = "Plugin - Open Externally";
-const print_prefix_msg = "[Plugin - Open File Externally]\n\n";
+const action_fn_name   = "PluginOpenWithTextEditor";
+const action_text      = "Plugin - Open With Text Editor";
+const print_prefix_msg = "[Plugin - Open With Text Editor]\n\n";
 
 // Features
 const APP_PATH_WIN = "C:/Program Files/Notepad++/notepad++.exe";
@@ -44,6 +44,7 @@ let PluginAction = tiled.registerAction(action_fn_name, function(/* action */) {
 	OpenInMac(filepath);
 
 	if(config_print_msg_end) _print("End of Procedure!");
+	_PlayAudio();
 });
 
 //----------------------------------------------------------//
@@ -74,6 +75,7 @@ function OpenInMac(filepath){
 //-------------------- [General Utility] --------------------//
 
 function _print(print_msg){ PrintUniversal(print_msg, print_prefix_msg); }
+function _PlayAudio(){ playWav("sfx_fail"); }
 
 //-----------------------------------------------------//
 //-------------------- [Meta Data] --------------------//

@@ -10,11 +10,11 @@ Shortcut : [Ctrl] + [Shift] + [E] - Counter Clockwise
 
 // Meta Info
 const action_shortcut  = "Ctrl+Shift+R";
-const action_fn_name   = "PluginRotateClockwise";
-const action_text      = "Plugin - Rotate (Clockwise)";
 const action_shortcut2 = "Ctrl+Shift+E";
+const action_fn_name   = "PluginRotateClockwise";
 const action_fn_name2  = "PluginRotateCounterclockwise";
-const action_text2     = "Plugin - Rotate (Counterclockwise)";
+const action_text      = "Plugin - Rotate Shape Clockwise";
+const action_text2     = "Plugin - Rotate Shape Counterclockwise";
 const print_prefix_msg = "[Plugin - Align Rotation]\n\n";
 
 // https://docs.google.com/spreadsheets/d/1JYWzR7IYWb8jDBJ_br0MZChSR9SVV_-DM_VFDRFhpbc/edit?gid=876407627#gid=876407627
@@ -38,9 +38,11 @@ let count_non_rectangle = 0; // Print message at the end if a polygon is detecte
 
 const PluginAction1 = tiled.registerAction(action_fn_name, function(/* action */) {
 	_Logic(true);
+	_PlayAudio1();
 });
 const PluginAction2 = tiled.registerAction(action_fn_name2, function(/* action */) {
 	_Logic(false);
+	_PlayAudio2();
 });
 function _Logic(direction){
 	/** @type TileMap */
@@ -140,25 +142,19 @@ function _GetNextIndex(object, rotate_direction){
 //-------------------- [General Utility] --------------------//
 
 function _print(print_msg){ PrintUniversal(print_msg, print_prefix_msg); }
-
-
-
-
+function _PlayAudio1(){ playWav("sfx_rotate_shape_clockwise"); }
+function _PlayAudio2(){ playWav("sfx_rotate_shape_counter_clockwise"); }
 
 //-----------------------------------------------------//
 //-------------------- [Meta Data] --------------------//
 
 PluginAction1.text     = action_text;
 PluginAction1.shortcut = action_shortcut;
-tiled.extendMenu("Map", [
-	{ separator: true },
-	{ action: action_fn_name },
-]);
-
 PluginAction2.text     = action_text2;
 PluginAction2.shortcut = action_shortcut2;
 tiled.extendMenu("Map", [
-//	{ separator: true },
+	{ separator: true },
+	{ action: action_fn_name },
 	{ action: action_fn_name2 },
 ]);
 
