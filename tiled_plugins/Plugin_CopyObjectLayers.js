@@ -272,7 +272,7 @@ function deserializeObject(data, targetMap) {
 
 function _print(print_msg){ PrintUniversal(print_msg, print_prefix_msg); }
 function _PlayAudio1(){ playWav("sfx_obj_layers_copy"); }
-function _PlayAudio2(){ playWav("sfx_obj_layers_paste"); }
+function _PlayAudio2(){ playWav("sfx_obj_layers_copy"); }
 
 //-----------------------------------------------------//
 //-------------------- [Meta Data] --------------------//
