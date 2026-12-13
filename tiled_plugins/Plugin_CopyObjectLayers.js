@@ -12,16 +12,17 @@ Shortcut : [Ctrl] + [Shift] + [???] <TBA>
 //-------------------- [Variables] --------------------//
 
 // Meta Info
-//	const action_shortcut  = "Ctrl+8";            // Export into TXT
-//	const action_shortcut2 = "Ctrl+9";            // Import into layer(s)
+//	const action_shortcut  = "Ctrl+8";            // Copy
+//	const action_shortcut2 = "Ctrl+9";            // Paste
 //	const action_shortcut  = "Ctrl+Shift+Home";
 //	const action_shortcut2 = "Ctrl+Shift+Insert";
-
-//	const action_shortcut  = "Ctrl+["; // Copy
-//	const action_shortcut2 = "Ctrl+]"; // Paste
-
+//	const action_shortcut  = "Ctrl+[";
+//	const action_shortcut2 = "Ctrl+]";
 	const action_shortcut  = ""; // Leaves empty to disable keyboard shortcut
 	const action_shortcut2 = ""; // 
+
+//	const menu_type = "Map";      // Top drop-down menu
+	const menu_type = "NewLayer"; // Right-click menu, inside the "New Layer" group
 
 const folder_name = "Temp";
 
@@ -280,7 +281,7 @@ PluginAction.text      = action_text;
 PluginAction.shortcut  = action_shortcut;
 PluginAction2.text     = action_text2;
 PluginAction2.shortcut = action_shortcut2;
-tiled.extendMenu("Map", [
+tiled.extendMenu(menu_type, [
 	{ separator: true },
 	{ action: action_fn_name },
 	{ action: action_fn_name2 },
