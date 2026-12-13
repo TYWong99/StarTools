@@ -67,6 +67,14 @@ let PluginAction = tiled.registerAction(action_fn_name, function(/* action */) {
 //	if (!File.exists(folder_export)) File.makePath(folder_export);
 
 	// Assign all the exported TXT files to be the "same series"
+	// [NOTE] It now uses the "number of layers" instead, not random
+	let max_num = 0;
+	for (const layer of map.selectedLayers) {
+		if( !layer.isObjectLayer ) continue;
+		max_num += 1;
+	}
+	if ( max_num == 0 ) { _print("Please select an Object Layer to export."); return; }
+	const count_num = max_num;
 	const rand_num = Math.random();
 
 	// Create new TXT
@@ -83,7 +91,8 @@ let PluginAction = tiled.registerAction(action_fn_name, function(/* action */) {
 		// Export into TXT file
 		const file = new TextFile(filepath, TextFile.WriteOnly);
 		const layerData = {
-			rand_num: rand_num,
+			rand_num: rand_num, // Deprecated
+			count_num: count_num,
 			name: layer.name,
 			opacity: layer.opacity,
 			visible: layer.visible,
@@ -97,7 +106,6 @@ let PluginAction = tiled.registerAction(action_fn_name, function(/* action */) {
 
 		count += 1;
 	}
-	if ( count == 0 ) { _print("Please select an Object Layer to export."); return; }
 
 	if(config_print_msg_end) _print("End of Procedure!");
 
@@ -117,8 +125,9 @@ let PluginAction2 = tiled.registerAction(action_fn_name2, function(/* action */)
 
 	map.macro(action_text2, function() {
 		// Read all available file
-		let rand_num = null; // This is used to check if the read files are the same as this one
-		for( let i = 0; i < 9; ++i ){
+//		let rand_num = null; // This is used to check if the read files are the same as this one
+		let max_num = 9;    // Maximum number of layers to be copy-pasted at a time
+		for( let i = 0; i < max_num; ++i ){
 			const filename = filename_prefix + i + file_suffix;
 			const filepath = `${folder_export}/${filename}`;
 //			_print(filepath);
@@ -135,9 +144,12 @@ let PluginAction2 = tiled.registerAction(action_fn_name2, function(/* action */)
 			try { layerData = JSON.parse(content); }
 			catch (e) { break; }
 
-			// Check if the file is the "same series" as the first one
-			if(rand_num == null) rand_num = layerData.rand_num;
-			else if( rand_num != layerData.rand_num ) break;
+			// For first file, adjust the max number accordingly
+			if(i == 0) max_num = layerData.count_num;
+
+			// Check if the file is the "same series" as the first one - DEPRECATED
+//			if(rand_num == null) rand_num = layerData.rand_num;
+//			else if( rand_num != layerData.rand_num ) break;
 
 			// Create the new layer
 			const newLayer = new ObjectGroup(layerData.name || "Imported Object Layer");
@@ -272,7 +284,7 @@ function deserializeObject(data, targetMap) {
 
 function _print(print_msg){ PrintUniversal(print_msg, print_prefix_msg); }
 function _PlayAudio1(){ playWav("sfx_obj_layers_copy"); }
-function _PlayAudio2(){ playWav("sfx_obj_layers_copy"); }
+function _PlayAudio2(){ playWav("sfx_obj_layers_paste"); }
 
 //-----------------------------------------------------//
 //-------------------- [Meta Data] --------------------//
