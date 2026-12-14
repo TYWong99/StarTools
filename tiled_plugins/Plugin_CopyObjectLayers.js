@@ -176,13 +176,13 @@ let PluginAction2 = tiled.registerAction(action_fn_name2, function(/* action */)
 			}
 			if(index < 0) map.addLayer(newLayer);
 			else          map.insertLayerAt(index, newLayer);
+			tiled.log("Imported object layer from " + filepath);
 
 			// Optional: Makes user select the new layer
 //			map.currentLayer = newLayer;
 		}
 	});
 
-	tiled.log("Imported object layer from " + filePath);
 	if(config_print_msg_end) _print("End of Procedure!");
 
 	_PlayAudio2();
