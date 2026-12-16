@@ -18,6 +18,25 @@ function _round(num, digit = 3){ return Number(num.toFixed(digit)); }
 
 function GetDictLength(dictionary){ return Object.keys(dictionary).length; }
 
+function FixFilepath(filepath){
+	const index_frontslash = filepath.indexOf("/");
+	const index_backslash  = filepath.indexOf("\\");
+	if( index_frontslash == -1 || index_backslash == -1 ) return filepath;
+//	_print(`${index_frontslash} , ${index_backslash}`);
+
+	// Swap all slashes, take the frontmost one as correct
+	if( index_frontslash < index_backslash  ) return filepath.replaceAll("\\", "/");
+//	if( index_frontslash < index_backslash  ) return text.split("\\").join("/")
+	if( index_backslash  < index_frontslash ) return filepath.replaceAll("/", "\\");
+
+	// Shouldn't happen
+	return filepath;
+}
+// Untested?
+function toWindowsPath(p) {
+	return p.replace(/\//g, "\\").replace(/'/g, "''");
+}
+
 
 
 //-----------------------------------------------------------//
@@ -257,6 +276,71 @@ function isValidAxisAlignedRectangle(points) {
 	const [y1, y2] = Array.from(yCoords);
 	
 	return Math.abs(x1 - x2) > 0 && Math.abs(y1 - y2) > 0;
+}
+
+
+
+//-----------------------------------------------------------//
+//-------------------- [Audio Functions] --------------------//
+
+const scriptDir = FileInfo.path(__filename);
+const audioDir  = FileInfo.joinPaths(scriptDir, "Audio");
+//const dingPath  = FileInfo.joinPaths(audioDir, "ding.wav");
+//const dongPath  = FileInfo.joinPaths(audioDir, "dong.wav");
+const audio_extension = ".wav";
+
+function playWav(filename) {
+	if( !filename.includes(".") ) filename += audio_extension;
+	const filePath = FileInfo.joinPaths(audioDir, filename);
+	const winPath  = toWindowsPath(filePath);
+//	tiled.alert(`Playing Sound : ${filename}\n\n${filePath}\n${winPath}`);
+
+	if (!File.exists(filePath)) {
+		tiled.warn("Sound file not found: " + filePath);
+		return;
+	}
+
+	tiled.log("Playing: " + winPath);
+
+	try {
+		const proc = new Process();
+		const command = `
+			try {
+				$player = New-Object System.Media.SoundPlayer '${winPath}'
+				$player.Play()
+				Start-Sleep -Milliseconds 500
+			} catch {
+				Write-Error $_.Exception.Message
+				exit 1
+			}
+		`;
+
+		const ok = proc.start("powershell.exe", [
+			"-NoProfile",
+			"-WindowStyle", "Hidden",
+			"-Command",
+			command
+		]);
+
+		if (!ok) {
+			tiled.warn("Failed to start PowerShell");
+			return;
+		}
+
+		// Intentionally do NOT call waitForFinished() here.
+		// The process runs in the background and Tiled stays responsive.
+		// We don't need to read output or close the process for short sounds.
+
+		// Give it a moment, then check for errors
+//		proc.waitForFinished(2000);
+//		const stderr = proc.readStdErr();
+//		const stdout = proc.readStdOut();
+//		if (stderr && stderr.trim().length > 0) { tiled.warn("PowerShell error: " + stderr.trim()); }
+//		if (stdout && stdout.trim().length > 0) { tiled.log("PowerShell output: " + stdout.trim()); }
+//		proc.close();
+	} catch (e) {
+		tiled.warn("Error playing sound: " + e);
+	}
 }
 
 

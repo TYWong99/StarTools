@@ -71,6 +71,7 @@ const PluginAction = tiled.registerAction(action_fn_name, function(/* action */)
 	});
 
 	if(config_print_msg_end) _print("End of Procedure!");
+	_PlayAudio();
 });
 
 
@@ -279,10 +280,7 @@ function findClosestPolygon(point, list_polygon) {
 //-------------------- [General Utility] --------------------//
 
 function _print(print_msg){ PrintUniversal(print_msg, print_prefix_msg); }
-
-
-
-
+function _PlayAudio(){ playWav("sfx_rotate_shape_clockwise"); }
 
 //-----------------------------------------------------//
 //-------------------- [Meta Data] --------------------//
